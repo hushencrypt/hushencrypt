@@ -1,6 +1,6 @@
 [package]
 name = "hushencrypt"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 rust-version = "1.87"
 description = "Encrypt config files in a git repository to post-quantum age keys; git hooks decrypt them only on machines that hold a key."

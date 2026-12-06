@@ -1,4 +1,6 @@
-//! Post-quantum age encryption, and the `.encrypt` file format. This is the only module that calls into `age`.
+//! Post-quantum [age](https://age-encryption.org/v1) encryption, and the `.encrypt` file format.
+//! This is the only module that calls into the [`age`](https://crates.io/crates/age) crate
+//! ([rage](https://github.com/str4d/rage)).
 //!
 //! A `.encrypt` file is one ASCII line followed by a standard age file:
 //!

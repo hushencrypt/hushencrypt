@@ -5,6 +5,12 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.1] - 2026-12-06
+
+### Changed
+
+- Docs: link age to the Rust implementation (rage) and the format spec.
+
 ## [0.1.0] - 2026-12-06
 
 First release.
@@ -39,4 +45,5 @@ First release.
 - Output that cannot be written (a full disk) makes the command exit non-zero.
 - Plaintext and the identity file are created mode 0600 on Unix, at creation, not by a later chmod of a world-readable file.
 
+[0.1.1]: https://github.com/hushencrypt/hushencrypt/releases/tag/v0.1.1
 [0.1.0]: https://github.com/hushencrypt/hushencrypt/releases/tag/v0.1.0

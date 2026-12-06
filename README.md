@@ -5,7 +5,7 @@
 - **No shared password.** Each person has their own key. Adding or removing someone re-encrypts the files; nobody passes a secret around in chat.
 - **Git does the delivery.** Run `hush init` once per clone. When you pull, switch branches or rebase, hooks write the files your key can open, and keep your own edits when both sides changed.
 - **Checked on every local route into history.** Plain commits, `--no-verify`, merges, rebases and cherry-picks are all checked before a branch moves: no protected plaintext, and every `.encrypt` declaring, and sealed to, exactly the recipients in that commit's `encrypt.toml`.
-- **Post-quantum from the first commit.** Every file key is wrapped with ML-KEM-768 and X25519 ([age](https://age-encryption.org) hybrid recipients). Ciphertext recorded today stays sealed unless both are broken.
+- **Post-quantum from the first commit.** Every file key is wrapped with ML-KEM-768 and X25519 ([age](https://age-encryption.org/v1) hybrid recipients) by the Rust [`age`](https://crates.io/crates/age) crate ([rage](https://github.com/str4d/rage)). Ciphertext recorded today stays sealed unless both are broken.
 - **For developer machines.** hush never needs a key in CI and does not deliver secrets to servers or pipelines.
 
 hush is new and has not had an independent security audit. [SECURITY.md](https://github.com/hushencrypt/hushencrypt/blob/main/SECURITY.md) lists what it protects and where it stops.
@@ -302,7 +302,7 @@ hushencrypt v1 recipients-sha256=<64 hex digits>
 <a standard binary age file>
 ```
 
-The digest is SHA-256 over the recipients' keys, sorted, each followed by a newline. Everything after the first line is an ordinary age file, so `tail -n +2 .env.encrypt | age -d -i identity.txt` decrypts it without hush, with age 1.3 or newer.
+The digest is SHA-256 over the recipients' keys, sorted, each followed by a newline. Everything after the first line is an ordinary age file, so `tail -n +2 .env.encrypt | age -d -i identity.txt` decrypts it without hush, with [age](https://github.com/FiloSottile/age) 1.3 or newer.
 
 `encrypt.toml` holds `[[recipient]]` entries (`name`, `key`) and `[[file]]` entries (`path`). hush 0.1 refuses any field it does not know rather than ignoring it, so a later version that adds a field will need everyone on the team to upgrade before that field is committed; the changelog will say when that happens. The `hushencrypt v1` header changes only with a new format version; hush 0.1 reports a file with any other header as unreadable rather than guessing.
 
