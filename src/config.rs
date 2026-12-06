@@ -26,7 +26,7 @@ pub const TEMP_MARKER: &str = ".hush-tmp-";
 pub struct Recipient {
     /// Name shown by `hush status` and in notices. Not a secret.
     pub name: String,
-    /// Post-quantum age public key (`age1pq...`).
+    /// Post-quantum [age](https://age-encryption.org/v1) public key (`age1pq...`).
     pub key: String,
 }
 

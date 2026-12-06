@@ -1,6 +1,8 @@
-//! Post-quantum age encryption, and the `.encrypt` file format. This is the only module that calls into `age`.
+//! Post-quantum [age](https://age-encryption.org/v1) encryption, and the `.encrypt` file format.
+//! This is the only module that calls into the [`age`](https://crates.io/crates/age) crate
+//! ([rage](https://github.com/str4d/rage)).
 //!
-//! A `.encrypt` file is one ASCII line followed by a standard age file:
+//! A `.encrypt` file is one ASCII line followed by a standard [age](https://age-encryption.org/v1) file:
 //!
 //! ```text
 //! hushencrypt v1 recipients-sha256=<64 hex digits>
@@ -9,7 +11,7 @@
 //!
 //! The digest is SHA-256 over the recipients' public keys, sorted, each followed by `\n`.
 //! It lets hush check, without any key, that a file was sealed to exactly the recipients
-//! listed in `encrypt.toml`. age output is randomised, so callers compare plaintext.
+//! listed in `encrypt.toml`. [`age`](https://crates.io/crates/age) output is randomised, so callers compare plaintext.
 
 use std::fmt;
 use std::io::{Read, Write};
@@ -20,7 +22,7 @@ use sha2::{Digest, Sha256};
 
 use crate::error::Error;
 
-/// A post-quantum age identity. Debug output is redacted so a log cannot pick up the secret.
+/// A post-quantum [age](https://age-encryption.org/v1) identity. Debug output is redacted so a log cannot pick up the secret.
 pub struct Identity {
     inner: age::pq::Identity,
 }
@@ -77,7 +79,7 @@ impl Identity {
     }
 }
 
-/// A post-quantum age recipient. Only these keys are accepted; classic x25519 keys are rejected.
+/// A post-quantum [age](https://age-encryption.org/v1) recipient. Only these keys are accepted; classic x25519 keys are rejected.
 #[derive(Clone)]
 pub struct Recipient {
     inner: age::pq::Recipient,
@@ -135,7 +137,7 @@ pub fn sealed_for(file: &[u8]) -> Option<&str> {
 
 /// Encrypts `plaintext` to every recipient and returns a complete `.encrypt` file.
 ///
-/// age seals with a fresh nonce, so two calls on the same bytes do not match.
+/// [`age`](https://crates.io/crates/age) seals with a fresh nonce, so two calls on the same bytes do not match.
 pub fn seal(plaintext: &[u8], recipients: &[Recipient]) -> Result<Vec<u8>, Error> {
     if recipients.is_empty() {
         return Err(Error::Message("no recipients".into()));
@@ -174,9 +176,9 @@ pub fn open(file: &[u8], identity: &Identity) -> Result<Vec<u8>, Error> {
     Ok(plain)
 }
 
-/// Splits a `.encrypt` file into the header's digest and the age file that follows.
+/// Splits a `.encrypt` file into the header's digest and the [age](https://age-encryption.org/v1) file that follows.
 /// How many recipient stanzas the age header of a `.encrypt` file holds, or `None` when the
-/// header is malformed or does not end within `file`. age may add a "grease" stanza that
+/// header is malformed or does not end within `file`. [age](https://age-encryption.org/v1) may add a "grease" stanza that
 /// no key opens, so those are not counted.
 pub fn recipient_stanzas(file: &[u8]) -> Option<usize> {
     let (_, age_file) = split_header(file)?;

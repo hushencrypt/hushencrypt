@@ -35,7 +35,7 @@ Which runs found what: long run 3 (seeds 1 to about 2,000 of 3,000, stopped unfi
 
 ## Other protections
 
-- Each file key is sealed to age's hybrid recipients, ML-KEM-768 plus X25519, so the ciphertext stays sealed as long as either holds. That protects ciphertext recorded now against a future quantum attacker; it says nothing about the machines that hold keys. Classic X25519-only keys are refused when `encrypt.toml` is read.
+- Each file key is sealed to [age](https://age-encryption.org/v1)'s hybrid recipients, ML-KEM-768 plus X25519, so the ciphertext stays sealed as long as either holds. That protects ciphertext recorded now against a future quantum attacker; it says nothing about the machines that hold keys. Classic X25519-only keys are refused when `encrypt.toml` is read.
 - The private key is created outside the repository, mode 0600 on Unix, under the per-user config directory. A damaged identity file is reported by path and never replaced.
 - Plaintext is created mode 0600 on Unix, at creation.
 - `hush init` refuses a `core.hooksPath` from global or system git config, so it never installs hooks that run in other repositories. If a local `core.hooksPath` changes later, hush warns that its hooks will not run.

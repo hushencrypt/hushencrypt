@@ -5,6 +5,12 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.1] - 2026-12-06
+
+### Changed
+
+- Docs: link age to the Rust implementation (rage) and the format spec.
+
 ## [0.1.0] - 2026-12-06
 
 First release.
@@ -12,8 +18,8 @@ First release.
 ### Added
 
 - `hush init`, `add`, `remove`, `encrypt`, `decrypt`, `recipient add`, `recipient remove`, `recipient list`, `whoami`, and `status`. `hush --help` lists every command; `--help` works after any command.
-- Post-quantum age recipients only: ML-KEM-768 with X25519, keys starting `age1pq`. The `legacy` feature of the `age` crate stays off. Keys are validated when `encrypt.toml` is read, and unknown fields are refused.
-- The `.encrypt` format: one header line with a SHA-256 of the sorted recipient keys, then a standard age file.
+- Post-quantum age recipients only: ML-KEM-768 with X25519, keys starting `age1pq`. The `legacy` feature of the [`age`](https://crates.io/crates/age) crate ([rage](https://github.com/str4d/rage)) stays off. Keys are validated when `encrypt.toml` is read, and unknown fields are refused.
+- The `.encrypt` format: one header line with a SHA-256 of the sorted recipient keys, then a standard [age](https://age-encryption.org/v1) file.
 - Git hooks: `pre-commit` and `pre-merge-commit` seal edited files and check the index; `reference-transaction` checks every new commit before a branch or `HEAD` moves, which covers `--no-verify`, merges, rebases, cherry-picks and reverts; `post-merge`, `post-checkout`, and `post-rewrite` write the readable files. Requires git 2.28 or newer.
 - Hook managers: with husky 8 or 9, lefthook, the pre-commit framework or a `core.hooksPath` set for the repository, hush writes nothing into files the tool owns and prints the exact lines to commit into its config; `hush init` exits with an error until they are there, and claims the hooks are installed only after a test checkout (and, for lefthook and pre-commit, a run of the tool) shows hush's hooks running. The plaintext guard is a script hush writes itself (for husky 9, in `.husky/_`), so `HUSKY=0`, `LEFTHOOK=0` and pre-commit's `SKIP=` do not turn it off, and `package.json` is not changed. Where hush is not installed and `hush init` never ran, such as a CI job, the committed blocks refuse only a commit that holds a protected plaintext; in a clone where `hush init` ran, every commit without hush is refused. The checkout hooks never fail a checkout. lefthook 1 and 2 are supported, as is husky on a package folder in a monorepo; the pre-commit item is printed at the indentation of the existing `repos:` items, and `hush init` reports what `pre-commit validate-config` rejects and a lefthook `skip:` on hush's hooks. An existing hook in `.git/hooks` is never overwritten.
 - Linked work trees (`git worktree add`) share the clone's hush setup: the checkout writes the protected files, and commits there are sealed and checked. With husky 9, whose `.husky/_` each work tree needs, `hush init` names the command to run there.
@@ -39,4 +45,5 @@ First release.
 - Output that cannot be written (a full disk) makes the command exit non-zero.
 - Plaintext and the identity file are created mode 0600 on Unix, at creation, not by a later chmod of a world-readable file.
 
+[0.1.1]: https://github.com/hushencrypt/hushencrypt/releases/tag/v0.1.1
 [0.1.0]: https://github.com/hushencrypt/hushencrypt/releases/tag/v0.1.0
