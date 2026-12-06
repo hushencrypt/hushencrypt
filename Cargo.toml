@@ -1,0 +1,29 @@
+[package]
+name = "hushencrypt"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.87"
+description = "Encrypt config files in a git repository to post-quantum age keys; git hooks decrypt them only on machines that hold a key."
+license = "Apache-2.0"
+readme = "README.md"
+repository = "https://github.com/hushencrypt/hushencrypt"
+homepage = "https://hushencrypt.com"
+documentation = "https://hushencrypt.com/docs/"
+keywords = ["age", "encryption", "git", "post-quantum"]
+categories = ["command-line-utilities", "cryptography"]
+exclude = [".github/", "rust-toolchain.toml", "deny.toml"]
+
+[[bin]]
+name = "hush"
+path = "src/main.rs"
+
+[dependencies]
+age = { version = "0.13", default-features = false }
+serde = { version = "1.0.229", features = ["derive"] }
+sha2 = "0.11"
+toml = "1.2"
+
+# The tests decrypt thousands of post-quantum stanzas; unoptimized crypto makes the model
+# test ten times slower. Only dependencies are optimized, so hush itself stays debuggable.
+[profile.dev.package."*"]
+opt-level = 2

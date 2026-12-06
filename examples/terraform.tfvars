@@ -1,0 +1,2 @@
+db_password = "EXAMPLE_NOT_A_REAL_PASSWORD"
+api_token   = "EXAMPLE_NOT_A_REAL_TOKEN"

@@ -1,0 +1,7 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://db.example.invalid:5432/app
+    username: app
+    password: EXAMPLE_NOT_A_REAL_PASSWORD
+cloud:
+  secretAccessKey: EXAMPLE_NOT_A_REAL_SECRET
